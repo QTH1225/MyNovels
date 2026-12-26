@@ -1,0 +1,47 @@
+% !TEX program = xelatex
+% MyNovels 示例入口文件 —— 编译方式：xelatex main.tex（运行两次以生成目录）
+% 或在 PowerShell 中运行：.\build.ps1
+
+% 可选文档类参数：
+%   开本：32mo（默认，大32开 145×210mm）| a5 | b5 | screen（电子阅读单面版）
+%   配色：cinnabar（默认，朱砂暗红）| slate（青灰黛蓝）| mono（纯墨黑白印刷版）
+\documentclass[32mo, cinnabar]{novel}
+
+% 书籍元数据（正式写作时替换此处内容即可）
+\noveltitle{雨夜钟楼记}
+\novelsubtitle{北城旧事 · 排版示例卷}
+\novelauthor{Yana}
+\novelenlabel{SHORT FICTION · TEMPLATE SAMPLE}
+\novelseries{MYNOVELS · 个人作品集}
+\novelpublisher{MyNovels}
+\novelyear{2026}
+\novelversion{示例版 · 2026 年 12 月}
+\novelblurb{如果走慢的那一秒被偷偷存进齿轮，\\那么在某个起雾的秋夜，\\我们或许还能听见它的回声。}
+
+\begin{document}
+
+% ===== 前置部分（封面 / 扉页 / 版权页 / 题献 / 目录）=====
+\frontmatter
+\makecover
+\maketitlepage
+\makecopyrightpage
+\makededication{献给所有在深夜亮着一盏灯，\\安静写下第一行字的人。}
+
+\pagenumbering{roman}
+\tableofcontents
+
+% ===== 正文部分 =====
+\mainmatter
+\pagenumbering{arabic}
+\pagestyle{novelmain}
+
+\novelpart{第一卷}{停摆与潮声}{那些没来得及说出口的告别，\\最后都化作了钟楼底下的一场秋雨。}
+
+\input{chapters/ch01}
+\input{chapters/ch02}
+
+% ===== 后置部分 =====
+\backmatter
+\input{chapters/afterword}
+
+\end{document}

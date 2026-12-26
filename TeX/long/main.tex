@@ -1,0 +1,64 @@
+% !TEX program = xelatex
+% MyNovels 长篇小说排版示例 —— 编译方式：xelatex main.tex（连续运行两次）
+
+% 可选参数：
+%   开本：royal（默认，小16开 152×228mm）| 32mo | a5 | b5 | screen
+%   配色：forest（默认，松烟墨绿）| indigo（绀青）| cinnabar（朱砂暗红）| mono（纯墨黑白）
+\documentclass[royal, forest]{novel-long}
+
+\longtitle{霜原长歌}
+\longsubtitle{北境铁道志 · 长篇示例卷}
+\longauthor{Yana}
+\longenlabel{A LONG-FORM NOVEL · TEMPLATE SAMPLE}
+\longseries{MYNOVELS · 典藏长篇}
+\longpublisher{MyNovels}
+\longedition{示例版 · 2026 年 12 月}
+\longwords{两卷架构示例（适合 10 万字以上多卷长篇）}
+\longyear{2026}
+\longblurb{当最后一条向北延伸的钢轨没入永冻荒原，\\留在地图边缘的名字，\\才刚刚开始书写自己的冬天。}
+
+\begin{document}
+
+% ===== 前置部分 =====
+\frontmatter
+\makecover
+\makehalftitle
+\maketitlepage
+\makecopyrightpage
+\makededication{献给所有愿意用一整个冬天，\\去搭建一座纸上世界的人。}
+
+\pagenumbering{roman}
+\tableofcontents
+
+\begin{characterlist}[主要人物]
+  \charactergroup{北境测量队}
+  \characterentry{沈　川}{冰原线首席测绘师，负责寒漠段旧桩核验，随身携带一枚父辈遗留的铜制经纬仪。}
+  \characterentry{苏　砚}{气候档案员兼无线电报务员，擅长从旧式穿孔纸带中还原早期气象数据。}
+
+  \charactergroup{霜原驿站}
+  \characterentry{赵老栓}{七号换水站守夜人，在此独守了二十二年，熟悉每一列货运慢车的汽笛音色。}
+  \characterentry{林　牧}{荒原邮路承包人，驾雪地履带车往返于三座孤立聚落之间，极少谈及往事。}
+\end{characterlist}
+
+% ===== 正文部分 =====
+\mainmatter
+\pagenumbering{arabic}
+\pagestyle{longmain}
+
+\input{chapters/prologue}
+
+\novelpart{第一卷}{I}{铁轨尽头的雾}{风雪抹去脚印，却抹不去钢轨底下\\那一声声沉闷而固执的金属回响。}
+
+\input{chapters/vol1_ch01}
+\input{chapters/interlude01}
+
+\novelpart{第二卷}{II}{白夜与回程}{所有向北出走的远行，\\终究都要在某个融雪的黎明重新辨认南风。}
+
+\input{chapters/vol2_ch01}
+\input{chapters/epilogue}
+
+% ===== 附录与后置部分 =====
+\backmatter
+\input{chapters/appendix}
+
+\end{document}

@@ -1,0 +1,32 @@
+% !TEX program = xelatex
+% MyNovels 短篇小说排版示例 —— 编译方式：xelatex main.tex（单遍即可，无目录）
+
+% 可选参数：
+%   开本：a5（默认，148×210mm）| 32mo（145×210mm）| screen（电子阅读版）
+%   配色：slate（默认，青灰黛蓝）| cinnabar（朱砂暗红）| forest（松烟墨绿）| mono（纯墨黑白）
+\documentclass[a5, slate]{novel-short}
+
+\shorttitle{白鸽与旧电台}
+\shortsubtitle{港口短篇 · 示例排版}
+\shortauthor{Yana}
+\shortseries{MYNOVELS · 短篇小说}
+\shortmeta{约 2,000 字 · 2026 年 12 月}
+\shortyear{2026}
+\shortlead{每逢北风转凉的清晨，四楼阳台都会准时落下一只脚环褪色的灰鸽。它在铁栏杆上走三个来回，像是等一段早已停播的天气预报。}
+\shortfinished{二〇二六年十二月　初稿于冬夜}
+
+\begin{document}
+
+\makestoryheader
+
+\input{story}
+
+\storyend
+
+\begin{authornote}
+本模板专为 3,000--15,000 字的短篇小说设计，采用文学期刊/单行本风格：无独立封面、无空白偶数页，第一页即入正文，并内置分节标（\texttt{\textbackslash storysec}）、场景分隔、信件、回忆、完结标与文末创作手记。
+\end{authornote}
+
+\makeshortcolophon
+
+\end{document}
