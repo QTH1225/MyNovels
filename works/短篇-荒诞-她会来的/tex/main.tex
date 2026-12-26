@@ -1,0 +1,53 @@
+% !TEX program = xelatex
+% 《她会来的》短篇小说排版入口 —— 编译方式：xelatex main.tex
+
+\documentclass[a5, slate]{novel-short}
+
+\shorttitle{她会来的}
+\shortsubtitle{城西老桥短篇}
+\shortauthor{微命书生}
+\shortseries{MYNOVELS · 短篇 · 荒诞}
+\shortmeta{2026 年 12 月}
+\shortyear{2026}
+\shortlead{晚饭后溜下城西老桥避雨，总碰见那个穿粗布衣裳的男生。他不看手机，也不撑伞，只扶着桥墩旁那棵歪脖子老柳树，安安静静地望着河的对岸。}
+\shortfinished{二〇二六年十二月　初稿}
+
+\begin{document}
+
+\makestoryheader
+
+\input{story}
+
+\storyend
+
+\clearpage
+\thispagestyle{shortmain}
+\vspace*{0.8\baselineskip}
+
+\noindent{\bfseries\fontsize{11.5pt}{16pt}\selectfont\color{shortink}注释}\par
+\vspace{0.35em}
+\noindent{\color{shortrule}\rule{\textwidth}{0.45pt}}\par
+\vspace{0.75em}
+
+\begin{enumerate}[
+  label={[\arabic*]},
+  align=left,
+  leftmargin=2.1em,
+  labelwidth=1.6em,
+  labelsep=0.5em,
+  itemsep=0.55em,
+  parsep=0pt,
+  topsep=0pt,
+  font=\fontsize{8.8pt}{14pt}\selectfont\color{shortink}
+]
+  \item \raisebox{1.1\baselineskip}[0pt][0pt]{\hypertarget{note:1}{}}%
+  {\fontsize{8.8pt}{15pt}\selectfont\color{shortink}%
+  尾生：出自\href{https://zh.wikisource.org/zh-hans/\%E8\%8E\%8A\%E5\%AD\%90/\%E7\%9B\%9C\%E8\%B7\%96}{《庄子·盗跖》}，讲述尾生与女子相约桥下，女子未至而水涨，尾生抱柱而死，成为守信至死的象征。\par}
+  \item \raisebox{1.1\baselineskip}[0pt][0pt]{\hypertarget{note:2}{}}%
+  {\fontsize{8.8pt}{15pt}\selectfont\color{shortink}%
+  戈多：出自塞缪尔·贝克特的荒诞派戏剧\href{https://zh.wikipedia.org/zh-hans/\%E7\%AD\%89\%E5\%BE\%85\%E6\%88%88\%E5\%A4\%9A}{《等待戈多》}，象征永远等待却永远不会到来的希望或救赎。\par}
+\end{enumerate}
+
+\makeshortcolophon
+
+\end{document}

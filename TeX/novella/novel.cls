@@ -127,15 +127,17 @@
   CJKecglue  = {\hskip 0.14em plus 0.08em minus 0.04em}
 }
 
-% 西文字体
-\IfFontExistsTF{Libertinus Serif}{%
+% 西文字体（与中文衬线统一，纯开源）
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant]
+}{\IfFontExistsTF{Libertinus Serif}{%
   \setmainfont{Libertinus Serif}[
     Ligatures = TeX,
     Numbers   = {Lining, Proportional}
   ]
 }{\IfFontExistsTF{TeX Gyre Pagella}{%
   \setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
-}{}}
+}{}}}
 
 \IfFontExistsTF{Libertinus Sans}{%
   \setsansfont{Libertinus Sans}[Scale=MatchLowercase]
@@ -145,16 +147,22 @@
   \setmonofont{Libertinus Mono}[Scale=0.88]
 }{}
 
-% 先解析楷体名称，避免在 fontspec 键值内部嵌套条件宏
-\IfFontExistsTF{STKaiti}{%
-  \def\novel@kaifontname{STKaiti}%
-}{\IfFontExistsTF{KaiTi}{%
-  \def\novel@kaifontname{KaiTi}%
+% 引文 / 题献 / 信件 / 回忆：同族细衬线（SIL OFL 1.1 / GPL，气质统一且可商用出版）
+\IfFontExistsTF{Source Han Serif CN Light}{%
+  \def\novel@kaifontname{Source Han Serif CN Light}%
+  \newCJKfontfamily\kaiti{Source Han Serif CN Light}[BoldFont=Source Han Serif CN Medium, AutoFakeBold=false]
+}{\IfFontExistsTF{Noto Serif CJK SC Light}{%
+  \def\novel@kaifontname{Noto Serif CJK SC Light}%
+  \newCJKfontfamily\kaiti{Noto Serif CJK SC Light}[BoldFont=Noto Serif CJK SC Medium, AutoFakeBold=false]
+}{\IfFontExistsTF{Noto Serif SC}{%
+  \def\novel@kaifontname{Noto Serif SC}%
+  \newCJKfontfamily\kaiti{Noto Serif SC}
 }{%
-  \def\novel@kaifontname{FandolKai}%
-}}
+  \def\novel@kaifontname{FandolSong}%
+  \newCJKfontfamily\kaiti{FandolSong}
+}}}
 
-% 中文字体：正文优先思源宋体 CN
+% 中文字体：纯开源衬线（SIL OFL 1.1 / GPL）
 \IfFontExistsTF{Source Han Serif CN}{%
   \setCJKmainfont{Source Han Serif CN}[
     ItalicFont   = \novel@kaifontname,
@@ -164,6 +172,15 @@
     BoldFont = SourceHanSerifCN-Bold.otf
   ]
   \newCJKfontfamily\novellightfont{Source Han Serif CN Light}
+}{\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}[
+    ItalicFont   = \novel@kaifontname,
+    AutoFakeBold = false
+  ]
+  \newCJKfontfamily\noveltitlefont{Noto Serif CJK SC SemiBold}[
+    BoldFont = Noto Serif CJK SC Bold
+  ]
+  \newCJKfontfamily\novellightfont{Noto Serif CJK SC Light}
 }{\IfFontExistsTF{Noto Serif SC}{%
   \setCJKmainfont{Noto Serif SC}[
     ItalicFont   = \novel@kaifontname,
@@ -171,20 +188,16 @@
   ]
   \newCJKfontfamily\noveltitlefont{Noto Serif SC}
   \newCJKfontfamily\novellightfont{Noto Serif SC}
-}{\IfFontExistsTF{FandolSong}{%
+}{%
   \setCJKmainfont{FandolSong}[
     BoldFont   = FandolSong Bold,
-    ItalicFont = FandolKai
+    ItalicFont = FandolSong
   ]
   \newCJKfontfamily\noveltitlefont{FandolSong Bold}
   \newCJKfontfamily\novellightfont{FandolSong}
-}{%
-  \setCJKmainfont{SimSun}[AutoFakeBold=2.2]
-  \newCJKfontfamily\noveltitlefont{SimSun}
-  \newCJKfontfamily\novellightfont{SimSun}
 }}}
 
-% 无衬线中文字体（标签、辅助信息、消息发送者）
+% 无衬线中文字体（纯开源，SIL OFL 1.1 / GPL）
 \IfFontExistsTF{Source Han Sans CN}{%
   \setCJKsansfont{Source Han Sans CN}[
     BoldFont = Source Han Sans CN Medium
@@ -192,49 +205,41 @@
   \newCJKfontfamily\novelsans{Source Han Sans CN}[
     BoldFont = Source Han Sans CN Medium
   ]
+}{\IfFontExistsTF{Noto Sans CJK SC}{%
+  \setCJKsansfont{Noto Sans CJK SC}[
+    BoldFont = Noto Sans CJK SC Medium
+  ]
+  \newCJKfontfamily\novelsans{Noto Sans CJK SC}[
+    BoldFont = Noto Sans CJK SC Medium
+  ]
 }{\IfFontExistsTF{Noto Sans SC}{%
   \setCJKsansfont{Noto Sans SC}
   \newCJKfontfamily\novelsans{Noto Sans SC}
-}{\IfFontExistsTF{FandolHei}{%
+}{%
   \setCJKsansfont{FandolHei}
   \newCJKfontfamily\novelsans{FandolHei}
-}{%
-  \setCJKsansfont{Microsoft YaHei}
-  \newCJKfontfamily\novelsans{Microsoft YaHei}
 }}}
 
-% 等宽中文字体（消除 \CJKttdefault 警告）
+% 等宽中文字体（消除 \CJKttdefault 警告，纯开源）
 \IfFontExistsTF{Source Han Sans CN}{%
   \setCJKmonofont{Source Han Sans CN}
+}{\IfFontExistsTF{Noto Sans CJK SC}{%
+  \setCJKmonofont{Noto Sans CJK SC}
 }{\IfFontExistsTF{Noto Sans SC}{%
   \setCJKmonofont{Noto Sans SC}
 }{%
   \setCJKmonofont{FandolFang}
-}}
-
-% 楷体（引文、题献、信件、回忆）
-\IfFontExistsTF{STKaiti}{%
-  \newCJKfontfamily\kaiti{STKaiti}[AutoFakeBold=1.8]
-}{\IfFontExistsTF{KaiTi}{%
-  \newCJKfontfamily\kaiti{KaiTi}[AutoFakeBold=1.8]
-}{\IfFontExistsTF{FandolKai}{%
-  \newCJKfontfamily\kaiti{FandolKai}
-}{%
-  \let\kaiti\itshape
 }}}
+
 \providecommand{\kaishu}{\kaiti}
 \providecommand{\heiti}{\novelsans}
 
-% 仿宋（备用）
-\IfFontExistsTF{STFangsong}{%
-  \newCJKfontfamily\fangsong{STFangsong}
-}{\IfFontExistsTF{FangSong}{%
-  \newCJKfontfamily\fangsong{FangSong}
-}{\IfFontExistsTF{FandolFang}{%
+% 仿宋（备用，纯开源）
+\IfFontExistsTF{FandolFang}{%
   \newCJKfontfamily\fangsong{FandolFang}
 }{%
   \let\fangsong\kaiti
-}}}
+}
 
 % 正文字号与行距（略小于10pt，舒展文学书行距）
 \linespread{1.38}

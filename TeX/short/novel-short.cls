@@ -45,7 +45,8 @@
 \RequirePackage{needspace}
 \RequirePackage{etoolbox}
 \RequirePackage[bottom,hang,perpage]{footmisc}
-\RequirePackage{hyperref}
+\RequirePackage{enumitem}
+\RequirePackage[colorlinks=true]{hyperref}
 
 % ======================================================================
 % 3. 版心与页边距（杂志单篇紧凑通透比例，无空白偶数页）
@@ -97,11 +98,13 @@
   CJKecglue  = {\hskip 0.14em plus 0.08em minus 0.04em}
 }
 
-\IfFontExistsTF{Libertinus Serif}{%
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant]
+}{\IfFontExistsTF{Libertinus Serif}{%
   \setmainfont{Libertinus Serif}[Ligatures=TeX, Numbers={Lining, Proportional}]
 }{\IfFontExistsTF{TeX Gyre Pagella}{%
   \setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
-}{}}
+}{}}}
 
 \IfFontExistsTF{Libertinus Sans}{%
   \setsansfont{Libertinus Sans}[Scale=MatchLowercase]
@@ -111,14 +114,22 @@
   \setmonofont{Libertinus Mono}[Scale=0.88]
 }{}
 
-\IfFontExistsTF{STKaiti}{%
-  \def\short@kaifontname{STKaiti}%
-}{\IfFontExistsTF{KaiTi}{%
-  \def\short@kaifontname{KaiTi}%
+% 引文 / 副标题 / 导语：同族细衬线（SIL OFL 1.1 / GPL，气质统一且可商用出版）
+\IfFontExistsTF{Source Han Serif CN Light}{%
+  \def\short@kaifontname{Source Han Serif CN Light}%
+  \newCJKfontfamily\kaiti{Source Han Serif CN Light}[BoldFont=Source Han Serif CN Medium, AutoFakeBold=false]
+}{\IfFontExistsTF{Noto Serif CJK SC Light}{%
+  \def\short@kaifontname{Noto Serif CJK SC Light}%
+  \newCJKfontfamily\kaiti{Noto Serif CJK SC Light}[BoldFont=Noto Serif CJK SC Medium, AutoFakeBold=false]
+}{\IfFontExistsTF{Noto Serif SC}{%
+  \def\short@kaifontname{Noto Serif SC}%
+  \newCJKfontfamily\kaiti{Noto Serif SC}
 }{%
-  \def\short@kaifontname{FandolKai}%
-}}
+  \def\short@kaifontname{FandolSong}%
+  \newCJKfontfamily\kaiti{FandolSong}
+}}}
 
+% 开源衬线正文（SIL OFL 1.1 / GPL）
 \IfFontExistsTF{Source Han Serif CN}{%
   \setCJKmainfont{Source Han Serif CN}[
     ItalicFont   = \short@kaifontname,
@@ -127,49 +138,45 @@
   \newCJKfontfamily\shorttitlefont{Source Han Serif CN SemiBold}[
     BoldFont = SourceHanSerifCN-Bold.otf
   ]
+}{\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}[
+    ItalicFont   = \short@kaifontname,
+    AutoFakeBold = false
+  ]
+  \newCJKfontfamily\shorttitlefont{Noto Serif CJK SC SemiBold}[
+    BoldFont = Noto Serif CJK SC Bold
+  ]
 }{\IfFontExistsTF{Noto Serif SC}{%
   \setCJKmainfont{Noto Serif SC}[ItalicFont=\short@kaifontname, AutoFakeBold=false]
   \newCJKfontfamily\shorttitlefont{Noto Serif SC}
-}{\IfFontExistsTF{FandolSong}{%
-  \setCJKmainfont{FandolSong}[BoldFont=FandolSong Bold, ItalicFont=FandolKai]
-  \newCJKfontfamily\shorttitlefont{FandolSong Bold}
 }{%
-  \setCJKmainfont{SimSun}[AutoFakeBold=2.2]
-  \newCJKfontfamily\shorttitlefont{SimSun}
+  \setCJKmainfont{FandolSong}[BoldFont=FandolSong Bold, ItalicFont=FandolSong]
+  \newCJKfontfamily\shorttitlefont{FandolSong Bold}
 }}}
 
+% 开源无衬线（备用，SIL OFL 1.1 / GPL）
 \IfFontExistsTF{Source Han Sans CN}{%
   \setCJKsansfont{Source Han Sans CN}[BoldFont=Source Han Sans CN Medium]
   \newCJKfontfamily\shortsans{Source Han Sans CN}[BoldFont=Source Han Sans CN Medium]
   \setCJKmonofont{Source Han Sans CN}
+}{\IfFontExistsTF{Noto Sans CJK SC}{%
+  \setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Medium]
+  \newCJKfontfamily\shortsans{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Medium]
+  \setCJKmonofont{Noto Sans CJK SC}
 }{\IfFontExistsTF{Noto Sans SC}{%
   \setCJKsansfont{Noto Sans SC}
   \newCJKfontfamily\shortsans{Noto Sans SC}
   \setCJKmonofont{Noto Sans SC}
-}{\IfFontExistsTF{FandolHei}{%
+}{%
   \setCJKsansfont{FandolHei}
   \newCJKfontfamily\shortsans{FandolHei}
   \setCJKmonofont{FandolFang}
-}{%
-  \setCJKsansfont{Microsoft YaHei}
-  \newCJKfontfamily\shortsans{Microsoft YaHei}
-  \setCJKmonofont{FangSong}
-}}}
-
-\IfFontExistsTF{STKaiti}{%
-  \newCJKfontfamily\kaiti{STKaiti}[AutoFakeBold=1.8]
-}{\IfFontExistsTF{KaiTi}{%
-  \newCJKfontfamily\kaiti{KaiTi}[AutoFakeBold=1.8]
-}{\IfFontExistsTF{FandolKai}{%
-  \newCJKfontfamily\kaiti{FandolKai}
-}{%
-  \let\kaiti\itshape
 }}}
 \providecommand{\kaishu}{\kaiti}
 \providecommand{\heiti}{\shortsans}
 
 % 正文字号与舒展行距
-\linespread{1.40}
+\linespread{1.36}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
 \renewcommand{\normalsize}{%
@@ -191,6 +198,7 @@
 \definecolor{shortmuted}{HTML}{686E74}
 \definecolor{shortrule}{HTML}{CBD1D6}
 \definecolor{shortcard}{HTML}{F3F5F7}
+\definecolor{shortlink}{HTML}{1D4ED8}
 
 \ifshort@mono
   \definecolor{shortaccent}{HTML}{2B2B2B}
@@ -231,10 +239,13 @@
 \newcommand{\shortyear}[1]{\def\@shortyear{#1}}
 
 \AtBeginDocument{%
+  \urlstyle{rm}%
   \hypersetup{
-    hidelinks,
-    pdfauthor = {\@shortauthor},
-    pdftitle  = {\@shorttitle}
+    linkcolor  = shortlink,
+    urlcolor   = shortlink,
+    citecolor  = shortlink,
+    pdfauthor  = {\@shortauthor},
+    pdftitle   = {\@shorttitle}
   }%
 }
 
@@ -243,10 +254,10 @@
 % ======================================================================
 \fancypagestyle{shortmain}{%
   \fancyhf{}%
-  \fancyhead[L]{{\fontsize{7.6pt}{10pt}\selectfont\color{shortmuted}\ziju{0.10}\@shorttitle}}%
-  \fancyhead[R]{{\fontsize{7.6pt}{10pt}\selectfont\color{shortmuted}\ziju{0.08}\@shortauthor}}%
-  \fancyfoot[C]{{\fontsize{8pt}{10pt}\selectfont\color{shortmuted}—\ \thepage\ —}}%
-  \renewcommand{\headrulewidth}{0.3pt}%
+  \fancyhead[L]{{\rmfamily\fontsize{8.5pt}{10pt}\selectfont\color{shortink!78}\@shorttitle}}%
+  \fancyhead[R]{{\rmfamily\fontsize{8.5pt}{10pt}\selectfont\color{shortink!78}\@shortauthor}}%
+  \fancyfoot[C]{{\rmfamily\fontsize{8pt}{10pt}\selectfont\color{shortmuted}—\ \thepage\ —}}%
+  \renewcommand{\headrulewidth}{0.35pt}%
   \renewcommand{\headrule}{\hbox to\headwidth{\color{shortrule}\leaders\hrule height \headrulewidth\hfill}}%
   \renewcommand{\footrulewidth}{0pt}%
 }
@@ -265,8 +276,8 @@
 % ======================================================================
 \newcommand{\makestoryheader}{%
   \thispagestyle{firstpage}%
-  \noindent{\fontsize{7.4pt}{10pt}\selectfont\shortsans\color{shortaccent}\ziju{0.18}\@shortseries}%
-  \hfill{\fontsize{7.4pt}{10pt}\selectfont\shortsans\color{shortmuted}\@shortmeta}\par
+  \noindent{\rmfamily\fontsize{7.8pt}{10pt}\selectfont\color{shortaccent}\ziju{0.10}\@shortseries}%
+  \hfill{\rmfamily\fontsize{7.8pt}{10pt}\selectfont\color{shortmuted}\@shortmeta}\par
   \vspace{0.35em}%
   \noindent{\color{shortaccent}\rule{\textwidth}{0.9pt}}\par
   \vspace{0.15em}%
@@ -278,7 +289,7 @@
     {\noindent\kaiti\fontsize{9.8pt}{14.5pt}\selectfont\color{shortmuted}\@shortsubtitle\par}%
   \fi
   \vspace{0.7em}%
-  {\noindent\shortsans\fontsize{8.4pt}{12pt}\selectfont\color{shortmuted}文\ /\ \textcolor{shortink}{\@shortauthor}\par}%
+  {\noindent\rmfamily\fontsize{8.6pt}{12pt}\selectfont\color{shortmuted}文\ /\ \textcolor{shortink}{\@shortauthor}\par}%
   \ifx\@shortlead\@empty\else
     \vspace{0.95em}%
     \begin{tcolorbox}[
@@ -410,7 +421,7 @@
   fontupper    = {\fontsize{8.4pt}{14pt}\selectfont\color{shortmuted}},
   before upper = {%
     \setlength{\parindent}{0pt}%
-    {\shortsans\fontsize{7.8pt}{11pt}\selectfont\color{shortaccent}\ziju{0.18}#1\par}\vspace{0.35em}%
+    {\rmfamily\bfseries\fontsize{8.4pt}{11.5pt}\selectfont\color{shortaccent}\ziju{0.08}#1\par}\vspace{0.45em}%
   }
 }
 
@@ -420,8 +431,8 @@
   \vspace{0.45em}%
   \noindent{\fontsize{7.2pt}{11.5pt}\selectfont\color{shortmuted}%
     版权所有 \textcopyright\ \@shortyear\ \@shortauthor。保留所有权利。未经作者书面许可，禁止转载、改编或商用。\par
-    Copyright \textcopyright\ \@shortyear\ \@shortauthor. All Rights Reserved.%
-    \hfill{\shortsans Xe\LaTeX\ · \texttt{novel-short.cls}}\par}%
+    \noindent Copyright \textcopyright\ \@shortyear\ \@shortauthor. All Rights Reserved.%
+    \hfill{Xe\LaTeX}\par}%
 }
 
 % 脚注样式

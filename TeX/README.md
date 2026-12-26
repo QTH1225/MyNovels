@@ -30,14 +30,14 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-## 通用字体策略
+## 通用字体策略（纯开源 / 可公开分发与出版）
 
-三套模板均自动检测系统字体并优雅回退：
+三套模板仅探测开源可商用字体（**SIL OFL 1.1 / GPL**），剔除了 `STKaiti` / `KaiTi` / `SimSun` / `Microsoft YaHei` / `FZKai` 等专有商业字体回退，确保生成的 PDF 可安心嵌入字体并用于公开展示或出版：
 
-* **正文中文**：`Source Han Serif CN` → `Noto Serif SC` → `FandolSong` → `SimSun`
-* **辅助无衬线**：`Source Han Sans CN` → `Noto Sans SC` → `FandolHei` → `Microsoft YaHei`
-* **引文 / 楷体**：`STKaiti` → `KaiTi` → `FandolKai`
-* **西文衬线**：`Libertinus Serif` → `TeX Gyre Pagella`
+* **正文中文 / 衬线西文**：`Source Han Serif CN` → `Noto Serif CJK SC` → `Noto Serif SC` → `FandolSong`
+* **副标题 / 导语 / 引文（同族细衬线）**：`Source Han Serif CN Light` → `Noto Serif CJK SC Light` → `Noto Serif SC` → `FandolSong`
+* **辅助无衬线**：`Source Han Sans CN` → `Noto Sans CJK SC` → `Noto Sans SC` → `FandolHei`
+* **备用西文衬线**：`Libertinus Serif` → `TeX Gyre Pagella`
 
 ## 各模板常用选项
 
